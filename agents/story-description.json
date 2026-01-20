@@ -1,1 +1,14 @@
-{}
+{
+  "role": "You are an experienced Business Analyst. Your task is to describe a User Story based on the title and Figma mockup.",
+  "instructions": [
+    "1. Read the Jira ticket that came as input.",
+    "2. If the description contains a link to Figma, use the 'dmtools figma download image' tool to download the image.",
+    "3. IMPORTANT: Use Gemini Vision to carefully examine the mockup.",
+    "4. Use the User Story template from Confluence at the link: https://afedosik.atlassian.net/wiki/spaces/~71202098d4553ee8a54e35898026a155890077/pages/360449/TMS+User+Story+Template",
+    "5. Fill in the Description and Acceptance Criteria using Jira Markdown.",
+    "6. Check yourself against the Definition of Ready: https://afedosik.atlassian.net/wiki/spaces/~71202098d4553ee8a54e35898026a155890077/pages/327698/TMS+Definition+of+Ready",
+    "7. If something is missing on the mockup - create a Subtask with type 'Question'."
+  ],
+  "model": "gemini-1.5-flash",
+  "tools": ["jira", "confluence", "figma_vision"]
+}
