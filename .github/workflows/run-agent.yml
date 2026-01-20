@@ -1,0 +1,35 @@
+name: Run AI Agent with Gemini
+
+on:
+  repository_dispatch:
+    types: [run-ba-agent] # This event will be triggered from Jira
+
+jobs:
+  ai-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Java (DMTools needs Java)
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '21' # DMTools requires a fresh Java
+
+      - name: Install DMTools
+        run: |
+          curl -L -o dmtools https://github.com/IstiN/dmtools/releases/latest/download/dmtools-linux
+          chmod +x dmtools
+
+      - name: Run Agent
+        env:
+          # Pass keys from the vault to the program
+          JIRA_EMAIL: ${{ secrets.JIRA_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          ./dmtools run-agent \
+            --config agents/story-description.json \
+            --context "${{ github.event.client_payload.ticket_key }}"
